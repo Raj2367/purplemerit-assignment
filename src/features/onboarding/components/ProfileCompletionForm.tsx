@@ -116,9 +116,6 @@ export function ProfileCompletionForm({ onContinue }: ProfileCompletionFormProps
             <Plus className="w-8 h-8 text-text-muted" />
           )}
         </div>
-        {!photoUrl && (
-          <p className="text-xs text-danger">A profile photo is required.</p>
-        )}
         <button
           type="button"
           onClick={() => setShowCropDialog(true)}
@@ -128,6 +125,9 @@ export function ProfileCompletionForm({ onContinue }: ProfileCompletionFormProps
           <Plus className="w-4 h-4" />
         </button>
       </div>
+      {!photoUrl && (
+        <p className="text-xs text-danger mt-2 text-center">A profile photo is required.</p>
+      )}
 
       <div className="grid grid-cols-2 gap-3 w-full max-w-sm">
         <FormField
