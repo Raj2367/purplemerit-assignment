@@ -192,7 +192,7 @@ function DayRow({ day, onToggle, onAdd, onIntervalChange, onRemoveInterval, onCo
             <p className="text-xs text-text-muted">No time intervals set.</p>
           )}
           {day.intervals.map((interval) => (
-            <div key={interval.id} className="flex items-center gap-2 text-sm">
+            <div key={interval.id} className="flex flex-nowrap items-center gap-2 text-sm min-w-0">
               <input
                 type="time"
                 value={interval.start}
@@ -201,9 +201,9 @@ function DayRow({ day, onToggle, onAdd, onIntervalChange, onRemoveInterval, onCo
                   const ok = onIntervalChange(interval.id, { start })
                   setError(ok ? null : 'This time overlaps with another interval or is invalid.')
                 }}
-                className="px-2 py-1 text-xs bg-surface border border-border rounded-md text-text-primary"
+                className="px-2 py-1 text-xs bg-surface border border-border rounded-md text-text-primary min-w-0"
               />
-              <span className="text-text-muted">–</span>
+              <span className="text-text-muted shrink-0">–</span>
               <input
                 type="time"
                 value={interval.end}
@@ -212,11 +212,12 @@ function DayRow({ day, onToggle, onAdd, onIntervalChange, onRemoveInterval, onCo
                   const ok = onIntervalChange(interval.id, { end })
                   setError(ok ? null : 'This time overlaps with another interval or is invalid.')
                 }}
-                className="px-2 py-1 text-xs bg-surface border border-border rounded-md text-text-primary"
+                className="px-2 py-1 text-xs bg-surface border border-border rounded-md text-text-primary min-w-0"
               />
               <Button
                 variant="ghost"
                 size="sm"
+                className="shrink-0"
                 aria-label={`Remove interval ${interval.start} to ${interval.end}`}
                 onClick={() => onRemoveInterval(interval.id)}
               >
