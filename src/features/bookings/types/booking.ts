@@ -46,14 +46,18 @@ export interface BookingStats {
 }
 
 export interface NextCall {
+  id: string
   creatorName: string
   username: string
   date: string
   startTime: string
+  endTime: string
+  timezone: string
   callType: CallType
   durationMinutes: number
+  amount: number
   status: 'upcoming' | 'live'
   minutesUntil: number
-  opensAt: string
   joinWindowMinutes: number
+  startedMinutesAgo?: number
 }

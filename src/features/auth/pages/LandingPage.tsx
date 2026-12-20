@@ -20,18 +20,10 @@ export function LandingPage({ initialOpen = false }: LandingPageProps) {
       <nav className="flex items-center justify-between px-6 py-4">
         <div className="text-xl font-bold text-ink">Creators.app</div>
         <div className="hidden md:flex items-center gap-8 text-sm text-text-secondary">
-          <a href="#" className="hover:text-ink transition-colors">
-            Platform
-          </a>
-          <a href="#" className="hover:text-ink transition-colors">
-            Features
-          </a>
-          <a href="#" className="hover:text-ink transition-colors">
-            Pricing
-          </a>
-          <a href="#" className="hover:text-ink transition-colors">
-            Resources
-          </a>
+          <span>Nav 1</span>
+          <span>Nav 2</span>
+          <span>Nav 3</span>
+          <span>Nav 4</span>
         </div>
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="sm" onClick={() => openDialog('login')}>
@@ -45,13 +37,13 @@ export function LandingPage({ initialOpen = false }: LandingPageProps) {
 
       <main className="max-w-5xl mx-auto px-6 py-16 text-center">
         <p className="text-xs font-medium text-text-muted uppercase tracking-wider">
-          Placeholder eyebrow
+          PLACEHOLDER EYEBROW TEXT
         </p>
         <h1 className="mt-4 mb-8 text-4xl font-bold text-ink tracking-tight">
           Lo-Fi Dummy Headline Goes Here
         </h1>
         <p className="mb-10 text-text-secondary max-w-2xl mx-auto text-lg">
-          Supporting placeholder copy describing the creator platform value proposition in a low-fidelity wireframe style.
+          Placeholder supporting copy for the dummy landing page. This text stands in for real messaging until content is finalized.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button size="lg" onClick={() => openDialog('signup')}>
@@ -74,7 +66,7 @@ export function LandingPage({ initialOpen = false }: LandingPageProps) {
 
       <section id="media-section" className="bg-canvas border-t border-border py-20">
         <div className="max-w-5xl mx-auto px-6">
-          <div className="w-full h-96 bg-muted-surface rounded-lg mx-auto"></div>
+          <div className="w-full h-96 bg-muted-surface rounded-lg mx-auto">IMAGE PLACEHOLDER</div>
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { Dialog } from '../../../components/ui/Dialog'
 import { Button } from '../../../components/ui/Button'
+import { computeCropDraw } from '../utils/crop'
 
 export interface PhotoCropDialogProps {
   open: boolean
@@ -68,9 +69,22 @@ export function PhotoCropDialog({ open, onClose, onSave }: PhotoCropDialogProps)
   const handleSave = useCallback(() => {
     if (!imageUrl || !containerRef.current || !imageRef.current) return
 
+    const img = imageRef.current
+    if (!img.naturalWidth || !img.naturalHeight) return
+
     const container = containerRef.current
-    const containerWidth = container.getBoundingClientRect().width
+    const frameWidth = img.offsetWidth || container.clientWidth
+    const frameHeight = img.offsetHeight || container.clientHeight
     const cropSize = CROP_SIZE
+
+    const { dx, dy, dw, dh } = computeCropDraw(
+      img.naturalWidth,
+      img.naturalHeight,
+      frameWidth,
+      frameHeight,
+      zoom,
+      cropSize
+    )
 
     const canvas = document.createElement('canvas')
     canvas.width = cropSize
@@ -78,26 +92,13 @@ export function PhotoCropDialog({ open, onClose, onSave }: PhotoCropDialogProps)
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    const img = imageRef.current
-    const displayWidth = containerWidth * zoom
-
     ctx.save()
     ctx.beginPath()
     ctx.arc(cropSize / 2, cropSize / 2, cropSize / 2, 0, 2 * Math.PI)
     ctx.closePath()
     ctx.clip()
 
-    ctx.drawImage(
-      img,
-      (containerWidth - displayWidth) / 2,
-      0,
-      displayWidth,
-      containerWidth,
-      0,
-      0,
-      cropSize,
-      cropSize
-    )
+    ctx.drawImage(img, dx, dy, dw, dh)
     ctx.restore()
 
     onSave(canvas.toDataURL('image/png'))

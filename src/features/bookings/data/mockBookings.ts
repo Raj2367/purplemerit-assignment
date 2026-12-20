@@ -47,6 +47,22 @@ export const MOCK_REQUESTS: BookingRequest[] = [
 
 export const MOCK_UPCOMING_CALLS: UpcomingCall[] = [
   {
+    id: 'call-0',
+    creatorName: 'Arjun Nair',
+    username: 'arjun.nair',
+    callType: 'video',
+    durationMinutes: 30,
+    date: 'Today',
+    startTime: '3:30 PM',
+    endTime: '4:00 PM',
+    timezone: 'IST',
+    amount: 1200,
+    status: 'live',
+    minutesUntil: 0,
+    startsAt: '3:30 PM',
+    isFirstBooked: false,
+  },
+  {
     id: 'call-1',
     creatorName: 'Kabir Singh',
     username: 'kabir.singh',
@@ -96,17 +112,23 @@ export const MOCK_UPCOMING_CALLS: UpcomingCall[] = [
   },
 ]
 
-export const MOCK_NEXT_CALL: NextCall = {
-  creatorName: 'Kabir Singh',
-  username: 'kabir.singh',
-  date: 'Today',
-  startTime: '4:00 PM',
-  callType: 'video',
-  durationMinutes: 30,
-  status: 'upcoming',
-  minutesUntil: 135,
-  opensAt: '3:50 PM',
-  joinWindowMinutes: 10,
+export function toNextCall(call: UpcomingCall): NextCall {
+  return {
+    id: call.id,
+    creatorName: call.creatorName,
+    username: call.username,
+    date: call.date,
+    startTime: call.startTime,
+    endTime: call.endTime,
+    timezone: call.timezone,
+    callType: call.callType,
+    durationMinutes: call.durationMinutes,
+    amount: call.amount,
+    status: call.status,
+    minutesUntil: call.minutesUntil,
+    joinWindowMinutes: 10,
+    startedMinutesAgo: call.status === 'live' ? 6 : undefined,
+  }
 }
 
 export const MOCK_PAST_CALLS: UpcomingCall[] = [

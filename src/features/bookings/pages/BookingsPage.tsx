@@ -8,8 +8,8 @@ import { BookingRequestPanel } from '../components/BookingRequestPanel'
 import { DeclineRequestDialog } from '../components/DeclineRequestDialog'
 import { NextCallPanel } from '../components/NextCallPanel'
 import { UpcomingCallCard } from '../components/UpcomingCallCard'
-import { MOCK_REQUESTS, MOCK_UPCOMING_CALLS, MOCK_NEXT_CALL, MOCK_PAST_CALLS, MOCK_STATS } from '../data/mockBookings'
-import type { BookingRequest, UpcomingCall } from '../types/booking'
+import { MOCK_REQUESTS, MOCK_UPCOMING_CALLS, MOCK_PAST_CALLS, MOCK_STATS, toNextCall } from '../data/mockBookings'
+import type { BookingRequest, NextCall, UpcomingCall } from '../types/booking'
 import { CheckCircle2, Filter, Timer } from 'lucide-react'
 
 interface ToastState {
@@ -21,7 +21,7 @@ interface ToastState {
 export function BookingsPage() {
   const navigate = useNavigate()
   const [requests, setRequests] = useState<BookingRequest[]>(MOCK_REQUESTS)
-  const [upcomingCalls] = useState<UpcomingCall[]>(MOCK_UPCOMING_CALLS)
+  const [upcomingCalls, setUpcomingCalls] = useState<UpcomingCall[]>(MOCK_UPCOMING_CALLS)
   const [pastCalls] = useState<UpcomingCall[]>(MOCK_PAST_CALLS)
   const [viewPastCalls, setViewPastCalls] = useState(false)
   const [selectedRequestId, setSelectedRequestId] = useState<string | null>(null)
@@ -29,6 +29,12 @@ export function BookingsPage() {
   const [toast, setToast] = useState<ToastState | null>(null)
 
   const pendingRequests = requests.filter((r) => r.status === 'pending')
+
+  const liveCall = upcomingCalls.find((c) => c.status === 'live') ?? null
+  const upcomingCallsOnly = upcomingCalls.filter((c) => c.status === 'upcoming')
+  const nextUpcoming = [...upcomingCallsOnly].sort((a, b) => a.minutesUntil - b.minutesUntil)[0] ?? null
+  const featuredCall = liveCall ?? nextUpcoming
+  const nextCall = featuredCall ? toNextCall(featuredCall) : null
 
   const selectedRequest = requests.find((r) => r.id === selectedRequestId) ?? null
 
@@ -83,6 +89,15 @@ export function BookingsPage() {
   const handleJoin = useCallback(() => {
     // In this frontend-only assignment, joining a live call is a placeholder.
     setToast({ message: 'Join is not connected in this frontend demo.' })
+  }, [])
+
+  const handleJoinNext = useCallback(() => {
+    setToast({ message: 'Join is not connected in this frontend demo.' })
+  }, [])
+
+  const handleEndCall = useCallback((call: NextCall) => {
+    setUpcomingCalls((prev) => prev.filter((c) => c.id !== call.id))
+    setToast({ message: `Call ended with ${call.creatorName}` })
   }, [])
 
   const handleManageAvailability = useCallback(() => {
@@ -157,7 +172,7 @@ export function BookingsPage() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
-                {upcomingCalls.map((call) => (
+                {upcomingCallsOnly.map((call) => (
                   <UpcomingCallCard
                     key={call.id}
                     call={call}
@@ -165,6 +180,9 @@ export function BookingsPage() {
                     onJoin={handleJoin}
                   />
                 ))}
+                {upcomingCallsOnly.length === 0 && (
+                  <p className="text-sm text-text-muted col-span-full">No upcoming calls.</p>
+                )}
               </div>
             </>
           )}
@@ -186,7 +204,12 @@ export function BookingsPage() {
           )}
 
           <aside className="hidden lg:block lg:fixed lg:right-6 lg:top-6 lg:w-72 z-40">
-            <NextCallPanel nextCall={MOCK_NEXT_CALL} />
+            <NextCallPanel
+              nextCall={nextCall}
+              onJoin={handleJoinNext}
+              onEnd={handleEndCall}
+              onManageAvailability={handleManageAvailability}
+            />
 
             <div className="mt-4 bg-surface border border-border rounded-lg p-4">
               <p className="text-xs font-medium text-text-secondary flex items-center gap-2">

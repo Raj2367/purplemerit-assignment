@@ -4,6 +4,7 @@ import { Input } from '../../../components/ui/Input'
 import { FormField } from '../../../components/ui/FormField'
 import { PhotoCropDialog } from './PhotoCropDialog'
 import { Plus } from 'lucide-react'
+import { useOnboarding } from '../context/useOnboarding'
 
 const TAKEN_USERNAMES = new Set([
   'aanya', 'john', 'sarah', 'mike', 'emma', 'alex', 'creator', 'artist',
@@ -19,10 +20,11 @@ export interface ProfileCompletionFormProps {
 }
 
 export function ProfileCompletionForm({ onContinue }: ProfileCompletionFormProps) {
+  const { profile, setPhotoUrl } = useOnboarding()
+  const photoUrl = profile.photoUrl
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
   const [username, setUsername] = useState('')
-  const [photoUrl, setPhotoUrl] = useState<string | null>(null)
   const [firstNameError, setFirstNameError] = useState<string | null>(null)
   const [lastNameError, setLastNameError] = useState<string | null>(null)
   const [usernameError, setUsernameError] = useState<string | null>(null)
