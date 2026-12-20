@@ -162,8 +162,8 @@ function DayRow({ day, onToggle, onAdd, onIntervalChange, onRemoveInterval, onCo
 
   return (
     <div className="p-3 border border-border rounded-md">
-      <div className="flex items-center justify-between">
-        <label className="flex items-center gap-2 text-sm font-medium text-ink">
+      <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
+        <label className="flex items-center gap-2 text-sm font-medium text-ink min-w-0">
           <input
             type="checkbox"
             checked={day.enabled}
@@ -175,10 +175,10 @@ function DayRow({ day, onToggle, onAdd, onIntervalChange, onRemoveInterval, onCo
         <div className="flex items-center gap-1">
           {day.enabled && (
             <>
-              <Button variant="ghost" size="sm" onClick={onAdd}>
+              <Button variant="ghost" size="sm" className="shrink-0" onClick={onAdd}>
                 + interval
               </Button>
-              <Button variant="ghost" size="sm" onClick={onCopy}>
+              <Button variant="ghost" size="sm" className="shrink-0" onClick={onCopy}>
                 Copy
               </Button>
             </>
