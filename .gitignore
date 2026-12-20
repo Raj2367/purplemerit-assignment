@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Local design reference screenshots
+design-reference/
+bookings-design-reference/
+
+# OS files
+.DS_Store

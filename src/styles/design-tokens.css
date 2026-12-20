@@ -1,0 +1,24 @@
+@theme {
+  /* Neutral palette */
+  --color-ink: #18171D;
+  --color-text-primary: #353241;
+  --color-text-secondary: #5F5F69;
+  --color-text-muted: #6C6C77;
+  --color-border: #E2E0E6;
+  --color-surface: #FFFFFF;
+  --color-canvas: #F5F6F9;
+  --color-muted-surface: #D8D5CF;
+
+  /* Brand palette */
+  --color-plum: #613584;
+  --color-violet: #592EFF;
+
+  /* Status palette */
+  --color-success: #339933;
+  --color-warning: #B06810;
+  --color-danger: #E5484D;
+  --color-auth-error: #DB332E;
+
+  /* Accent */
+  --color-highlight: #FFD98C;
+}
