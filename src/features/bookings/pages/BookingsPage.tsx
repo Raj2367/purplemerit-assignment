@@ -39,17 +39,40 @@ export function BookingsPage() {
   const selectedRequest = requests.find((r) => r.id === selectedRequestId) ?? null
 
   const handleAccept = useCallback((id: string) => {
+    const request = requests.find((r) => r.id === id)
+    if (!request || request.status !== 'pending') return
+
     setRequests((prev) => prev.map((r) => (r.id === id ? { ...r, status: 'accepted' as const } : r)))
+
+    const upcomingCall: UpcomingCall = {
+      id: request.id,
+      creatorName: request.creatorName,
+      username: request.username,
+      callType: request.callType,
+      durationMinutes: request.durationMinutes,
+      date: request.date,
+      startTime: request.startTime,
+      endTime: request.endTime,
+      timezone: request.timezone,
+      amount: request.amount,
+      status: 'upcoming',
+      minutesUntil: 0,
+      startsAt: request.startTime,
+      isFirstBooked: request.firstTimeBooking,
+    }
+    setUpcomingCalls((prev) => [...prev, upcomingCall])
+
     setToast({
       message: 'Request accepted',
       actionLabel: 'Undo',
       onAction: () => {
         setRequests((prev) => prev.map((r) => (r.id === id ? { ...r, status: 'pending' as const } : r)))
+        setUpcomingCalls((prev) => prev.filter((c) => c.id !== id))
         setToast(null)
       },
     })
     setSelectedRequestId(null)
-  }, [])
+  }, [requests])
 
   const handleDeclineClick = useCallback((id: string) => {
     setDeclineRequestId(id)
