@@ -1,4 +1,4 @@
-import { useState, useCallback, type CSSProperties } from 'react'
+import { useState, useCallback, type CSSProperties, type SyntheticEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '../../../components/ui/Button'
 import { Badge } from '../../../components/ui/Badge'
@@ -44,8 +44,8 @@ const FONT_LABELS: Record<ThemeFont, string> = {
 }
 
 const MOCK_POSTS = [
-  { id: 1, title: 'Behind the Scenes: My Latest Shoot', type: 'public', image: 'https://images.unsplash.com/photo-1494433881907-671497f844e2?w=400&h=400&fit=crop' },
-  { id: 2, title: 'Subscriber Exclusive: Tutorial', type: 'members', image: 'https://images.unsplash.com/photo-1516035069371-29a1b2440331?w=400&h=400&fit=crop' },
+  { id: 1, title: 'Behind the Scenes: My Latest Shoot', type: 'public', image: '/images/content-card-1.svg' },
+  { id: 2, title: 'Subscriber Exclusive: Tutorial', type: 'members', image: '/images/content-card-2.svg' },
   { id: 3, title: 'Work in Progress', type: 'all', image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=400&h=400&fit=crop' },
   { id: 4, title: 'Weekend Update', type: 'public', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop' },
 ]
@@ -61,6 +61,15 @@ export function WebsitePreviewPage() {
   const { profile } = useOnboarding()
   const [theme, setTheme] = useState<Theme>(DEFAULT_THEME)
   const [filter, setFilter] = useState<'all' | 'public' | 'members'>('all')
+  const [failedImages, setFailedImages] = useState<Set<string>>(new Set())
+
+  const handleImageError = useCallback((e: SyntheticEvent<HTMLImageElement>) => {
+    setFailedImages((prev) => {
+      const next = new Set(prev)
+      next.add(e.currentTarget.src)
+      return next
+    })
+  }, [])
 
   const handleColorSelect = useCallback((color: ThemeColor) => {
     setTheme((prev) => ({ ...prev, color }))
@@ -78,6 +87,7 @@ export function WebsitePreviewPage() {
   const themeStyle = {
     '--theme-color': COLOR_VALUES[theme.color],
     '--theme-font': FONT_VALUES[theme.font],
+    fontFamily: 'var(--theme-font)',
   } as CSSProperties
 
   return (
@@ -143,9 +153,10 @@ export function WebsitePreviewPage() {
                 {filteredPosts.map((post) => (
                   <Card key={post.id} padded={false} className="aspect-square">
                     <img
-                      src={post.image}
+                      src={failedImages.has(post.image) ? '/images/placeholder.svg' : post.image}
                       alt={post.title}
                       className="w-full h-full object-cover"
+                      onError={handleImageError}
                     />
                     <div className="p-3">
                       <h4 className="text-sm font-medium text-ink mb-1">{post.title}</h4>

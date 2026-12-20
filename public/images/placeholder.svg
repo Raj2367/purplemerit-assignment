@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f3f4f6" />
+  <path d="M190 150h20v60h-20zM160 190l20 20 20-20" fill="#9ca3af" stroke="none" />
+  <text x="200" y="330" font-family="system-ui, sans-serif" font-size="14" fill="#6b7280" text-anchor="middle">Image unavailable</text>
+</svg>
