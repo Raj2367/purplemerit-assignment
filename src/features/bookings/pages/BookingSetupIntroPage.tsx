@@ -27,7 +27,12 @@ export function BookingSetupIntroPage() {
             Fans book paid video or voice calls with you. Brands book calls to talk
             collabs. You set the hours and prices — and approve every request.
           </p>
-          <Button variant="primary" size="md" onClick={handleSetUpBookings}>
+          <Button
+            variant="secondary"
+            size="md"
+            className="cursor-pointer hover:bg-surface"
+            onClick={handleSetUpBookings}
+          >
             Set up bookings
           </Button>
           <p className="text-xs text-text-muted mt-2">
